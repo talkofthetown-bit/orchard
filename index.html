@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchard · Grow your pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, a little playful; sales without the sweat
+   IDEA: a pipeline is an orchard: leads blossom, deals ripen, revenue is the harvest
+   PICTURE: four trees, one per stage, with fruit for each deal; tap to grow a deal and watch the forecast change
+   COLOUR and TYPE: fig olive dominant, pearl and sand grounds, peach accent, lime and azure support; Fraunces + Plus Jakarta Sans
+   LAYOUT: nav, hero orchard, logo-free strip, forecast calculator, lead list, features, steps, pricing, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#F1F0EE,#1B1C06);--ink:light-dark(#2B2C0A,#F1F0EE);--mute:light-dark(#5E5F3A,#C4C3AA);
+--green:#6C6D0B;--leaf:light-dark(#EAE5DA,#31320A);--peach:light-dark(#92AEF0,#2C3858);--tide:light-dark(#EAE5DA,#31320A);--red:#FF8560;
+--card:light-dark(#FFFFFF,#25260A);--line:light-dark(#DCD6C8,#45461A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:600}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.02em}
+h3{font-size:22px}
+p{margin:0}a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--red);color:#2B2C0A;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:9px;font:700 26px Fraunces,Georgia,serif;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}.links a:hover{background:var(--leaf)}
+/* hero */
+.hero{background:var(--green);color:#FFFFFF;padding-bottom:0;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.hero h1{font-size:clamp(48px,7vw,88px);letter-spacing:-.03em;max-width:12ch}
+.hero h1 em{font-style:italic;color:#FF8560}
+.hero .btn.ghost,footer .btn.ghost{background:transparent;color:#fff}
+.hero .lead{color:#E4E3C8}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.board{display:grid;gap:10px;background:#FFFFFF14;border:1px solid #FFFFFF33;border-radius:22px;padding:18px 20px;min-width:250px}
+.board div{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:#E4E3C8}
+.board b{font:600 26px Fraunces,Georgia,serif;color:#fff;white-space:nowrap}
+.board .won b{color:#FF8560}
+.scene{position:relative;margin-top:30px}
+.scene svg{display:block;width:100%;height:auto}
+.grow{display:flex;margin:18px auto 0;width:max-content;box-shadow:0 6px 0 #0002}
+.log{text-align:center;font-size:14px;color:#E4E3C8;min-height:22px;padding:12px 0 22px}
+/* strip */
+.strip{background:var(--peach);padding:18px max(5vw,16px)}
+.strip .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;font-weight:700}
+.strip span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:1px}
+/* forecast */
+.fc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px;margin-top:36px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px)}
+.ctrl{display:grid;gap:6px;margin-bottom:20px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ctrl output{font-weight:800;color:var(--red);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.big{font:600 clamp(44px,6vw,68px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.sub{color:var(--mute);font-size:15px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--tide);border-radius:16px;padding:14px}
+.kpi b{display:block;font:600 22px Fraunces,Georgia,serif;white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;border-bottom:2px solid var(--line)}
+.bars i{display:block;background:var(--green);border-radius:8px 8px 3px 3px;transition:height .4s;position:relative}
+.bars i.q{background:#FF8560}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+/* leads */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:30px 0 16px}
+.tools input{flex:1 1 220px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 20px;font:16px 'Plus Jakarta Sans',system-ui,sans-serif}
+.fil{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.fil[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.st{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.s0{background:#DCE5FB;color:#2D4580}.s1{background:#E6E7B5;color:#4A4B06}.s2{background:#FFDCCF;color:#8A3A1F}.s3{background:#FF8560;color:#2B2C0A}
+.score{display:inline-flex;align-items:center;gap:8px}.score i{display:block;width:60px;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.score i b{display:block;height:100%;background:var(--red)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:36px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:10px;align-content:start}
+.feat svg{width:46px;height:46px}
+.feat p{color:var(--mute)}
+.steps{background:var(--leaf)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
+.step{background:var(--card);border-radius:24px;padding:26px;display:grid;gap:10px;align-content:start}
+.step .n{font:italic 600 44px/1 Fraunces,Georgia,serif;color:var(--red)}
+.step p{color:var(--mute)}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;display:grid;gap:14px;align-content:start}
+.plan.hot{background:var(--green);color:#FFFFFF;border-color:var(--green)}
+.plan .p{font:600 52px/1 Fraunces,Georgia,serif}.plan .p small{font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;opacity:.75}
+.plan ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.bill{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:24px}
+.bill button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--ink);font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.bill button[aria-pressed=true]{background:var(--green);color:#fff}
+.faq{display:grid;gap:12px;margin-top:30px;max-width:860px}
+details{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:0 22px}
+summary{cursor:pointer;font:700 17px 'Plus Jakarta Sans',system-ui,sans-serif;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--mute)}
+footer{background:var(--green);color:#FFFFFF}
+footer h2{font-size:clamp(42px,6.5vw,84px);max-width:13ch}footer h2 em{color:#FF8560}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid #FFFFFF33;font-weight:600}
+@media(max-width:860px){.hgrid,.fc{grid-template-columns:1fr}.board{grid-template-columns:repeat(3,minmax(0,1fr))}.board div{flex-direction:column;gap:2px}}
+@media(max-width:600px){.links{order:3;width:100%;margin-left:0;justify-content:space-between}.links a{padding:6px 4px;font-size:15px}nav .btn{margin-left:auto;min-height:44px}
+ .board b{font-size:20px}.kpis{grid-template-columns:1fr}
+ .bars{height:150px;gap:3px}.months{gap:3px;font-size:11px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(16px + 7em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="18" r="11" fill="#FF8560"/><path d="M15 8c0-3 1-5 3-6" stroke="#6C6D0B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M16 7c3-3 7-3 9-1-3 3-6 3-9 1z" fill="#A2A51B"/></svg>orchard</a>
+<div class="links"><a href="#forecast">Forecast</a><a href="#leads">Leads</a><a href="#features">Features</a><a href="#pricing">Pricing</a></div>
+<a class="btn" href="#pricing">Try it free</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div class="hgrid">
+<div><h1>Watch your pipeline <em>grow.</em></h1>
+<p class="lead">Orchard is the CRM that keeps every lead, every customer and every deal in one place, then tells you what's going to close and when. Less admin, better forecasts, more time actually selling.</p>
+<div class="ctas"><a class="btn" href="#pricing">Start your 14-day trial</a><a class="btn ghost" href="#forecast">Forecast your quarter</a></div></div>
+<div class="board" aria-live="polite">
+<div><span>Open pipeline</span><b id="bOpen">$0</b></div>
+<div><span>Forecast</span><b id="bFc">$0</b></div>
+<div class="won"><span>Won this month</span><b id="bWon">$0</b></div>
+</div></div>
+<div class="scene">
+<svg viewBox="0 0 1000 400" id="orch" aria-label="Four trees for the stages Lead, Qualified, Proposal and Won, with a fruit for every deal"></svg>
+<button class="btn grow" id="grow">Grow a deal</button>
+</div>
+<p class="log" id="log">Tap Grow a deal to move one deal a stage forward.</p>
+</div></header>
+
+<div class="strip"><div class="wrap"><span>Pipeline boards</span><span>Contact history</span><span>Email and calendar sync</span><span>Revenue forecasts</span><span>Lead scoring</span><span>Team reports</span></div></div>
+
+<section class="band" id="forecast"><div class="wrap">
+<h2>Forecast your next 12 months</h2>
+<p class="lead">Move the sliders to match your team. Orchard does this with your real deals, every day, so the number you give your board is one you can trust.</p>
+<div class="fc">
+<div class="panel">
+<div class="ctrl"><label for="r1">New leads a month <output id="o1"></output></label><input type="range" id="r1" min="10" max="500" step="10" value="120"></div>
+<div class="ctrl"><label for="r2">Win rate <output id="o2"></output></label><input type="range" id="r2" min="2" max="60" value="18"></div>
+<div class="ctrl"><label for="r3">Average deal size <output id="o3"></output></label><input type="range" id="r3" min="500" max="100000" step="500" value="8000"></div>
+<div class="ctrl" style="margin:0"><label for="r4">Sales cycle <output id="o4"></output></label><input type="range" id="r4" min="1" max="6" value="2"></div>
+</div>
+<div class="panel">
+<div class="big" id="total">$0</div><p class="sub">forecast revenue over the next 12 months</p>
+<div class="kpis"><div class="kpi"><b id="k1"></b><span>deals won a month</span></div><div class="kpi"><b id="k2"></b><span>revenue a month once ramped</span></div><div class="kpi"><b id="k3"></b><span>this quarter</span></div></div>
+<div class="bars" id="bars"></div><div class="months" id="months"></div>
+<p class="note">Peach bars are this quarter. A simple model: deals close after your sales cycle, then revenue holds steady.</p>
+</div></div>
+</div></section>
+
+<section class="band" id="leads" style="padding-top:0"><div class="wrap">
+<h2>Every lead, one tidy list</h2>
+<p class="lead">Search, filter and sort your whole pipeline in seconds. Orchard scores each lead on how engaged they are, so your team knows who to call first.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search a name or company" aria-label="Search leads"><span id="fils" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<table class="stack"><thead><tr><th>Contact</th><th>Company</th><th>Stage</th><th class="num">Value</th><th>Score</th><th>Last touch</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Sample data to show how it works.</p>
+</div></section>
+
+<section class="band" id="features" style="padding-top:0"><div class="wrap">
+<h2>Built for sales teams, not spreadsheets</h2>
+<div class="feats" id="feats"></div>
+</div></section>
+
+<section class="band steps"><div class="wrap">
+<h2>Up and running by lunch</h2>
+<div class="sgrid">
+<div class="step"><span class="n">i.</span><h3>Bring your contacts</h3><p>Import from a spreadsheet, HubSpot or Salesforce, or connect Gmail and Outlook and Orchard finds them for you.</p></div>
+<div class="step"><span class="n">ii.</span><h3>Set up your stages</h3><p>Use our pipeline or drag in your own. Add the fields your team actually uses and hide the rest.</p></div>
+<div class="step"><span class="n">iii.</span><h3>Start selling</h3><p>Emails, calls and meetings log themselves. Your forecast updates every time a deal moves.</p></div>
+</div></div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+<h2>Simple pricing, per seat</h2>
+<div class="bill" role="group" aria-label="Billing"><button id="bm" aria-pressed="false">Monthly</button><button id="by" aria-pressed="true">Yearly, save 20%</button></div>
+<div class="plans" id="plans"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Questions, answered</h2>
+<div class="faq" id="faq"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h2>Plant today, <em>harvest</em> next quarter.</h2>
+<div class="ctas"><a class="btn" href="#pricing">Start your 14-day trial</a><a class="btn ghost" href="#forecast">Forecast your quarter</a></div>
+<div class="foot"><span class="logo">orchard</span><span>The CRM that grows with you.</span><span>© 2026 Orchard</span></div>
+</div></footer>
+
+<script>{
+const $=s=>document.querySelector(s);
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$'+Math.round(v);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* orchard */
+const ST=['Lead','Qualified','Proposal','Won'],PROB=[.1,.3,.6,1],COL=['#92AEF0','#F1F0EE','#FFC2AC','#FF8560'];
+const X=[125,375,625,875],SLOTS=[[-48,-40],[0,-62],[48,-36],[-62,8],[-14,-6],[34,10],[62,-2],[-34,40],[12,44],[52,36]];
+const people=['Maya at Fernway','Leo at Brightloop','Ana at Northpeak','Sam at Quillstack','Iris at Pebblebank','Tom at Harbourline','Nia at Coldframe','Raj at Tidewell','Eve at Mossgate','Ben at Lumenly','Zoe at Kitebird','Omar at Fieldnote'];
+let deals=[[0,6],[0,14],[0,9],[0,22],[1,18],[1,11],[1,30],[2,24],[2,16],[3,12],[3,20]].map((d,i)=>({s:d[0],v:d[1]*1000,n:people[i]}));
+let pi=11;
+const tree=x=>`<ellipse cx="${x}" cy="372" rx="100" ry="12" fill="#0003"/><rect x="${x-11}" y="230" width="22" height="142" rx="8" fill="#6B4A2E"/><rect x="${x-11}" y="230" width="7" height="142" rx="4" fill="#8A6442"/>
+<g fill="#47480A"><circle cx="${x-56}" cy="170" r="62"/><circle cx="${x+56}" cy="170" r="62"/><circle cx="${x}" cy="122" r="74"/><circle cx="${x}" cy="196" r="62"/></g>
+<g fill="#57590A"><circle cx="${x-40}" cy="138" r="40"/><circle cx="${x+18}" cy="108" r="44"/></g><circle cx="${x-30}" cy="104" r="16" fill="#A2A51B" opacity=".55"/>`;
+const base=`<rect x="0" y="365" width="1000" height="40" fill="#4F5008"/>`+X.map(tree).join('')+X.map((x,i)=>`<text x="${x}" y="396" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="22">${ST[i]}</text>`).join('');
+function draw(hi){const by=[[],[],[],[]];deals.forEach(d=>by[d.s].push(d));
+ let f='';by.forEach((list,s)=>list.slice(0,SLOTS.length).forEach((d,k)=>{const[dx,dy]=SLOTS[k],x=X[s]+dx,y=160+dy,r=9+Math.min(9,d.v/4000);
+  f+=`<g${d===hi&&!reduce?' class="pop"':''}><circle cx="${x+2}" cy="${y+3}" r="${r}" fill="#0003"/><circle cx="${x}" cy="${y}" r="${r}" fill="${COL[s]}"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/3}" fill="#fff" opacity=".45"/><path d="M${x} ${y-r}q2 -6 6 -7" stroke="#6B4A2E" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`}));
+ $('#orch').innerHTML=base+f;
+ const open=deals.filter(d=>d.s<3).reduce((a,d)=>a+d.v,0),fc=deals.reduce((a,d)=>a+d.v*PROB[d.s],0),won=deals.filter(d=>d.s===3).reduce((a,d)=>a+d.v,0);
+ $('#bOpen').textContent=money(open);$('#bFc').textContent=money(fc);$('#bWon').textContent=money(won)}
+$('#grow').addEventListener('click',()=>{const open=deals.filter(d=>d.s<3);
+ const d=open[Math.floor(Math.random()*open.length)];d.s++;
+ $('#log').textContent=d.s===3?`${d.n} signed. ${money(d.v)} harvested!`:`${d.n} moved to ${ST[d.s]}.`;
+ if(deals.filter(x=>x.s===0).length<3){deals.push({s:0,v:(5+Math.floor(Math.random()*25))*1000,n:people[pi++%people.length]})}
+ if(deals.filter(x=>x.s===3).length>8)deals.splice(deals.findIndex(x=>x.s===3),1);
+ draw(d)});
+draw();
+/* forecast */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date().getMonth();
+const ms=Array.from({length:12},(_,i)=>M[(now+i)%12]);
+$('#months').innerHTML=ms.map(m=>`<span>${window.innerWidth<520?m[0]:m}</span>`).join('');
+function fc(){const L=+$('#r1').value,W=+$('#r2').value/100,A=+$('#r3').value,C=+$('#r4').value;
+ $('#o1').textContent=L;$('#o2').textContent=Math.round(W*100)+'%';$('#o3').textContent=money(A);$('#o4').textContent=C+(C>1?' months':' month');
+ const wins=L*W,per=wins*A;const vals=ms.map((_,i)=>i<C?per*(i/C)*.35:per);
+ const tot=vals.reduce((a,b)=>a+b,0),q=vals.slice(0,3).reduce((a,b)=>a+b,0),mx=Math.max(...vals,1);
+ $('#total').textContent=money(tot);$('#k1').textContent=Math.round(wins*10)/10;$('#k2').textContent=money(per);$('#k3').textContent=money(q);
+ $('#bars').innerHTML=vals.map((v,i)=>`<i class="${i<3?'q':''}" style="height:${Math.max(2,v/mx*100)}%" title="${ms[i]}: ${money(v)}"></i>`).join('')}
+['#r1','#r2','#r3','#r4'].forEach(id=>$(id).addEventListener('input',fc));fc();
+/* leads */
+const LEADS=[['Maya Chen','Fernway',2,24000,86,'Today'],['Leo Barros','Brightloop',1,11000,72,'Yesterday'],['Ana Petrov','Northpeak',3,30000,95,'2 days ago'],['Sam Okafor','Quillstack',0,6000,41,'3 days ago'],['Iris Lund','Pebblebank',1,18000,64,'Today'],['Tom Reyes','Harbourline',2,16000,78,'4 days ago'],['Nia Adams','Coldframe',0,9000,35,'1 week ago'],['Raj Mehta','Tidewell',3,20000,91,'Yesterday'],['Eve Novak','Mossgate',0,14000,52,'Today'],['Ben Ito','Lumenly',2,42000,83,'2 days ago']];
+let stage=-1;
+$('#fils').innerHTML=['All',...ST].map((s,i)=>`<button class="fil" data-s="${i-1}" aria-pressed="${i===0}">${s}</button>`).join('');
+function rows(){const q=$('#q').value.trim().toLowerCase();
+ const r=LEADS.filter(l=>(stage<0||l[2]===stage)&&(!q||(l[0]+' '+l[1]).toLowerCase().includes(q)));
+ $('#rows').innerHTML=r.length?r.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td><span class="st s${l[2]}">${ST[l[2]]}</span></td><td class="num">$${l[3].toLocaleString('en-US')}</td><td><span class="score"><i><b style="width:${l[4]}%"></b></i>${l[4]}</span></td><td>${l[5]}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No leads match that. Try another name or stage.</td></tr>`}
+$('#q').addEventListener('input',rows);
+$('#fils').addEventListener('click',e=>{const b=e.target.closest('.fil');if(!b)return;stage=+b.dataset.s;document.querySelectorAll('.fil').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});rows();
+/* features */
+const ic=d=>`<svg viewBox="0 0 46 46"><rect width="46" height="46" rx="14" fill="#EAE5DA"/><g fill="none" stroke="#6C6D0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const F=[['Pipeline boards','See every deal by stage and drag it forward when it moves. Spot stuck deals before they go cold.','<rect x="11" y="12" width="7" height="22" rx="2"/><rect x="20" y="12" width="7" height="15" rx="2"/><rect x="29" y="12" width="7" height="9" rx="2"/>'],
+['Customer history','Every email, call, note and file for a customer in one timeline, so nobody asks the same question twice.','<circle cx="23" cy="23" r="11"/><path d="M23 17v6l4 3"/>'],
+['Revenue forecasts','Orchard weighs every deal by its stage and history to forecast your month, quarter and year.','<path d="M11 33l8-9 6 5 10-13"/><path d="M29 16h6v6"/>'],
+['Lead scoring','Opens, replies and visits add up to a score, so your team calls the warmest leads first.','<path d="M23 11l3.5 7.5 8 1-6 5.5 1.6 8L23 29l-7.1 4 1.6-8-6-5.5 8-1z"/>'],
+['Email and calendar sync','Connect Gmail or Outlook and every conversation and meeting is logged automatically.','<rect x="11" y="14" width="24" height="18" rx="3"/><path d="M11 17l12 8 12-8"/>'],
+['Team reports','See who is closing, which channels bring the best leads, and where deals get stuck.','<circle cx="18" cy="19" r="4"/><circle cx="29" cy="19" r="4"/><path d="M11 33c1-4 4-6 7-6s6 2 7 6M24 30c1-2 3-3 5-3 3 0 6 2 7 6"/>']];
+$('#feats').innerHTML=F.map(f=>`<div class="feat">${ic(f[2])}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+/* pricing */
+const P=[['Starter',15,['Up to 3 users','1 pipeline','Contacts and deal tracking','Email sync'],0],['Growth',39,['Unlimited users','Unlimited pipelines','Revenue forecasts','Lead scoring','Calendar sync'],1],['Scale',79,['Everything in Growth','Custom reports','Sales automation','Single sign-on','Dedicated success manager'],0]];
+let yearly=true;
+function plans(){$('#plans').innerHTML=P.map(p=>`<div class="plan${p[3]?' hot':''}"><h3>${p[0]}</h3><div class="p">$${yearly?Math.round(p[1]*.8):p[1]} <small>a user, a month</small></div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p[3]?'':' ghost'}" href="#top">Start free trial</a></div>`).join('');
+ $('#bm').setAttribute('aria-pressed',!yearly);$('#by').setAttribute('aria-pressed',yearly)}
+$('#bm').addEventListener('click',()=>{yearly=false;plans()});$('#by').addEventListener('click',()=>{yearly=true;plans()});plans();
+/* faq */
+const Q=[['Can I import my contacts from another CRM?','Yes. Bring them in from a spreadsheet, HubSpot, Pipedrive or Salesforce. Deals, notes and history come across too.'],
+['How does the forecast work?','Orchard looks at the value of each open deal, its stage and how similar deals have gone before, then adds them up by expected close date.'],
+['Does it work with Gmail and Outlook?','Yes. Connect either one and your emails and meetings with contacts are logged automatically.'],
+['Is there a mobile app?','Yes, for iOS and Android, so you can update deals and log calls between meetings.'],
+['Is my data safe?','Your data is encrypted in transit and at rest, backed up daily, and you control exactly who on your team can see what.'],
+['What happens after the free trial?','You choose a plan, or your account switches to read-only. Nothing is deleted and there is no card needed to start.']];
+$('#faq').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}</script>
+<style>.pop{animation:pop .5s ease-out;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}</style>
+</body></html>
